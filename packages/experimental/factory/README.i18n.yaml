@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/factory/README.md
+/:
+  en: 13ef5025a0dd4107
+  zh: 0ccce340fc1417d0
+/artifork-experimental-factory:
+  en: 47dd94d69c887568
+  zh: d3b82e792a8f57f3
+/artifork-experimental-factory/summary:
+  en: 26b8b31e13f0d019
+  zh: 419cc712e16541e4
+/artifork-experimental-factory/table-of-contents:
+  en: fe1ecb09a73d1c7a
+  zh: fe1ecb09a73d1c7a
+/artifork-experimental-factory/use-this-package:
+  en: 8abbb73c44dfeb54
+  zh: ffd12738eee7ebc1
+/artifork-experimental-factory/understand-the-implementation:
+  en: 9a7c923360fc4f1c
+  zh: 6b72181e4e1169b2
+/artifork-experimental-factory/model-experience:
+  en: ad64256a1e3274fd
+  zh: 3627a8d906f2013e
+/artifork-experimental-factory/known-limitations-and-deferred-work:
+  en: 47dba1e53074631b
+  zh: d1f428dc0df2b94a

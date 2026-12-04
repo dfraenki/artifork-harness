@@ -1,16 +1,16 @@
 /**
  * Registry for ordered system sections, dynamic context, tool schemas, and prompt variables.
  *
- * @module @deepseek-ai/dsh-system-prompt
+ * @module @artifork/system-prompt
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { AnonymousEntries, NamedEntries, ScopedLayers, scopeTarget } from '@deepseek-ai/dsh-scope'
-import type { ScopeKey, ScopeLayer, Scoped } from '@deepseek-ai/dsh-scope'
-import type { ContextSnapshotSection, ToolSchema } from '@deepseek-ai/dsh-llm'
+import { Context, Service } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import { AnonymousEntries, NamedEntries, ScopedLayers, scopeTarget } from '@artifork/scope'
+import type { ScopeKey, ScopeLayer, Scoped } from '@artifork/scope'
+import type { ContextSnapshotSection, ToolSchema } from '@artifork/llm'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@artifork/cordis' {
   interface Context {
     systemPrompt: SystemPrompt
   }
@@ -18,7 +18,7 @@ declare module '@deepseek-ai/cordis' {
   interface Events {
     /**
      * Presentation waterfall over assembled sections, contexts, and variables.
-     * Scope-filtered dispatch (`@deepseek-ai/dsh-scope`): scoped listeners
+     * Scope-filtered dispatch (`@artifork/scope`): scoped listeners
      * receive only that scope's assemblies. The returned text is authoritative; tool declarations remain provider-owned.
      * A supplied signal controls only this explicit assembly request and must not
      * be retained to control later turns. A registered complete section is
@@ -157,6 +157,20 @@ const SECTION_ORDERS = {
   TOOL_GOAL: 2400,
   TOOL_SCHEDULE: 2500,
   TOOL_WORKFLOW: 2600,
+  TOOL_SPAWN: 2650,
+  TOOL_FACTORY_REHEARSAL: 2655,
+  TOOL_MUTATION_CHECKPOINT: 2660,
+  TOOL_MUTATION_RUN: 2665,
+  TOOL_FACTORY_OBSERVERS: 2670,
+  TOOL_FACTORY_PREVIEW: 2675,
+  TOOL_FACTORY_CATALOG: 2680,
+  TOOL_FACTORY_METRICS: 2682,
+  TOOL_FACTORY_VERIFY_LIVE: 2683,
+  TOOL_FACTORY_GITHUB: 2684,
+  TOOL_FACTORY_CLOUDFLARE: 2685,
+  TOOL_FACTORY_LINK: 2686,
+  TOOL_RELAY_MOTHER: 2687,
+  TOOL_RELAY_CLONE: 2688,
   TOOL_RALPH: 2700,
   TOOL_SUBAGENT: 2800,
   TOOL_REPORT: 2900,
@@ -263,7 +277,7 @@ function compareToolNames(a: ToolSchema, b: ToolSchema): number {
 
 /** Plugin config: the deployment-authored fragment of the system prompt (see {@link Config.personaPrefix} for its contract). */
 export interface Config {
-  /** Include the fixed DeepSeek Harness identity before the deployment persona (default true). */
+  /** Include the fixed Artifork identity before the deployment persona (default true). */
   includeHarnessIdentity?: boolean
   /** Include optional runtime-context snapshots in model history (default true); required context remains. */
   includeRuntimeContext?: boolean
@@ -457,7 +471,7 @@ export class SystemPrompt extends Service {
       this.section({
         name: 'harness:identity',
         order: this.getSectionOrder('HARNESS_IDENTITY'),
-        text: 'You are an AI agent powered by DeepSeek Harness.',
+        text: 'You are an AI agent powered by Artifork.',
       })
     }
     this.section({

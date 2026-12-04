@@ -2,8 +2,8 @@
 import { constants } from 'node:fs'
 import { access, mkdir, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import { withFileLock } from '@deepseek-ai/dsh-atomic-write'
-import type { SubprocessOutcome, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import { withFileLock } from '@artifork/atomic-write'
+import type { SubprocessOutcome, SubprocessRuntime } from '@artifork/subprocess'
 import { z } from 'zod'
 
 const NativeApplication = z.object({ bundle: z.string().regex(/^[a-f0-9]{64}$/) }).strict()
@@ -41,7 +41,7 @@ export interface NativeBuildSpec {
  */
 export async function nativeExecutablePath(directory: string): Promise<string> {
   const receipt = NativeApplication.parse(JSON.parse(await readFile(join(directory, 'current.json'), 'utf8')))
-  const executable = join(directory, receipt.bundle, 'DSH Computer Use.app', 'Contents', 'MacOS', 'dsh-cua-native')
+  const executable = join(directory, receipt.bundle, 'ARTIFORK Computer Use.app', 'Contents', 'MacOS', 'artifork-cua-native')
   await access(executable, constants.X_OK)
   return executable
 }
@@ -49,14 +49,14 @@ export async function nativeExecutablePath(directory: string): Promise<string> {
 /**
  * Recognize the repository-owned package location before allowing local compilation.
  * @param packageRoot - Real directory containing the CUA package manifest.
- * @returns True only for a CUA package in a DSH source checkout.
+ * @returns True only for a CUA package in a ARTIFORK source checkout.
  */
 export async function isSourcePackage(packageRoot: string): Promise<boolean> {
   const root = resolve(packageRoot, '../../..')
   if (join(root, 'packages/experimental/cua-macos') !== packageRoot) return false
   try {
     const manifest: unknown = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
-    return typeof manifest === 'object' && manifest !== null && 'name' in manifest && manifest.name === '@deepseek-ai/dsh-root'
+    return typeof manifest === 'object' && manifest !== null && 'name' in manifest && manifest.name === '@artifork/root'
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false
     throw error

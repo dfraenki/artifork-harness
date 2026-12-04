@@ -1,25 +1,25 @@
 import { setImmediate } from 'node:timers/promises'
-import { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { Context } from '@artifork/cordis'
+import { createSnapshotStore } from '@artifork/client-store'
 import { afterEach, describe, expect, it, vi, type MockInstance } from 'vitest'
 import type {
   ISessions, SessionListState, SessionReference, SessionSummary,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import { SessionCreateError } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SubagentAddress } from '@deepseek-ai/dsh-subagent/client'
+} from '@artifork/api-session-controller/client'
+import { SessionCreateError } from '@artifork/api-session-controller/client'
+import type { SubagentAddress } from '@artifork/subagent/client'
 import type {
   IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { ClientRemote, DirectoryListing } from '@deepseek-ai/dsh-api-remotes/client'
-import { RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import type { RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
-import { SessionId } from '@deepseek-ai/dsh-session/types'
-import { LayoutController } from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import type { DraftInitializationOptions, SessionInputResolver } from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@artifork/api-workspace-controller/client'
+import type { ClientRemote, DirectoryListing } from '@artifork/api-remotes/client'
+import { RemoteError } from '@artifork/client-test-runtime'
+import type { RemoteResult } from '@artifork/api-remotes/client'
+import { SessionId } from '@artifork/session/types'
+import { LayoutController } from '@artifork/client-ui-layout/client'
+import type { MainPanelId } from '@artifork/client-ui-layout/client'
+import { LocaleRuntime } from '@artifork/client-locale/client'
+import type { DraftInitializationOptions, SessionInputResolver } from '@artifork/client-ui-conversation/client'
 import type { RowToast } from '../src/client/contract/slots.ts'
-import { DirectoryBrowseError, UiWorkspaceService } from '../src/client/navigation.ts'
+import { DirectoryBrowseError, linkedSessionId, UiWorkspaceService } from '../src/client/navigation.ts'
 import { en, zh } from '../src/client/locales.ts'
 import { createWorkspaceViewStore, FLAT_SESSION_ORDER_KEY } from '../src/client/stores.ts'
 import { UNGROUPED_KEY } from '../src/client/tree.ts'
@@ -39,7 +39,7 @@ function persistSelection(selection: {
   readonly sessionId?: SessionId
   readonly subagentAddress?: SubagentAddress
 }): Map<string, string> {
-  const backing = new Map([['dsh.sessions.current', JSON.stringify(selection)]])
+  const backing = new Map([['artifork.sessions.current', JSON.stringify(selection)]])
   vi.stubGlobal('localStorage', {
     getItem: (key: string) => backing.get(key) ?? null,
     setItem: (key: string, value: string) => { backing.set(key, value) },
@@ -828,7 +828,7 @@ describe('UiWorkspaceService', () => {
         expect(binding.sessionId).toBe(sid('actual-target'))
         expect(target.release).not.toHaveBeenCalled()
         expect(previous.release).not.toHaveBeenCalled()
-        expect(JSON.parse(backing.get('dsh.sessions.current')!)).toEqual({ sessionId: sid('previous') })
+        expect(JSON.parse(backing.get('artifork.sessions.current')!)).toEqual({ sessionId: sid('previous') })
         expect(b.selectPanel).not.toHaveBeenCalled()
         return 'applied'
       })
@@ -840,7 +840,7 @@ describe('UiWorkspaceService', () => {
       expect(b.sessions.binding).toHaveBeenCalledExactlyOnceWith(sid('actual-target'))
       expect(previous.release).toHaveBeenCalledOnce()
       expect(b.sessions.retained[1]!.release).not.toHaveBeenCalled()
-      expect(JSON.parse(backing.get('dsh.sessions.current')!)).toEqual({ sessionId: sid('actual-target') })
+      expect(JSON.parse(backing.get('artifork.sessions.current')!)).toEqual({ sessionId: sid('actual-target') })
       expect(b.notify).not.toHaveBeenCalled()
     })
 
@@ -875,7 +875,7 @@ describe('UiWorkspaceService', () => {
       )
       expect(b.sessions.retained[0]!.release).toHaveBeenCalledOnce()
       expect(b.sessions.retained[1]!.release).not.toHaveBeenCalled()
-      expect(JSON.parse(backing.get('dsh.sessions.current')!)).toEqual({ sessionId: sid('created-a') })
+      expect(JSON.parse(backing.get('artifork.sessions.current')!)).toEqual({ sessionId: sid('created-a') })
       expect(b.notify).not.toHaveBeenCalled()
     })
 
@@ -957,7 +957,7 @@ describe('UiWorkspaceService', () => {
         expect(b.sessions.retained[0]!.release).not.toHaveBeenCalled()
         expect(b.sessions.retained[1]!.release).toHaveBeenCalledOnce()
         expect(b.sessions.binding(sid('created-a'))).toBeUndefined()
-        expect(JSON.parse(backing.get('dsh.sessions.current')!)).toEqual({ sessionId: sid('previous') })
+        expect(JSON.parse(backing.get('artifork.sessions.current')!)).toEqual({ sessionId: sid('previous') })
         expect(b.selectPanel).not.toHaveBeenCalled()
         expect(b.requestDraftInitialization).toHaveBeenCalledTimes(failure === 'blocked' ? 1 : 0)
       },
@@ -975,7 +975,7 @@ describe('UiWorkspaceService', () => {
       expect(b.sessions.create).not.toHaveBeenCalled()
       expect(b.requestDraftInitialization).not.toHaveBeenCalled()
       expect(b.sessions.retained[0]!.release).not.toHaveBeenCalled()
-      expect(JSON.parse(backing.get('dsh.sessions.current')!)).toEqual({ sessionId: sid('ungrouped') })
+      expect(JSON.parse(backing.get('artifork.sessions.current')!)).toEqual({ sessionId: sid('ungrouped') })
       expect(b.selectPanel).not.toHaveBeenCalled()
     })
 
@@ -997,7 +997,7 @@ describe('UiWorkspaceService', () => {
       expect(b.requestDraftInitialization).not.toHaveBeenCalled()
       expect(b.sessions.retained).toHaveLength(1)
       expect(b.sessions.retained[0]!.release).not.toHaveBeenCalled()
-      expect(JSON.parse(backing.get('dsh.sessions.current')!)).toEqual({ sessionId: sid('previous') })
+      expect(JSON.parse(backing.get('artifork.sessions.current')!)).toEqual({ sessionId: sid('previous') })
       expect(b.selectPanel).not.toHaveBeenCalled()
     })
   })
@@ -1064,6 +1064,37 @@ describe('UiWorkspaceService', () => {
     })
     expect(b.sessions.retain).toHaveBeenCalledExactlyOnceWith(sid('saved'), { source: 'mainView' })
     expect(b.sessions.create).not.toHaveBeenCalled()
+  })
+
+  it('pins the ?session= boot link before the saved selection', () => {
+    vi.stubGlobal('location', new URL(`http://localhost/?session=${sid('linked')}`))
+    persistSelection({ sessionId: sid('saved') })
+    const b = bench({
+      sessions: sessionState([summary('linked'), summary('saved')]),
+      workspaces: workspaceState(),
+    })
+    expect(b.sessions.retain).toHaveBeenCalledExactlyOnceWith(sid('linked'), { source: 'mainView' })
+  })
+
+  it('falls through to the saved selection when the ?session= id is not listed', () => {
+    vi.stubGlobal('location', new URL(`http://localhost/?session=${sid('ghost')}`))
+    persistSelection({ sessionId: sid('saved') })
+    const b = bench({
+      sessions: sessionState([summary('saved')]),
+      workspaces: workspaceState(),
+    })
+    expect(b.sessions.retain).toHaveBeenCalledExactlyOnceWith(sid('saved'), { source: 'mainView' })
+  })
+
+  it('ignores a blank or missing ?session= parameter', () => {
+    vi.stubGlobal('location', new URL('http://localhost/?session='))
+    expect(linkedSessionId(sessionState([summary('saved')]))).toBeUndefined()
+    vi.stubGlobal('location', new URL('http://localhost/'))
+    expect(linkedSessionId(sessionState([summary('saved')]))).toBeUndefined()
+  })
+
+  it('reads no boot link without a location global', () => {
+    expect(linkedSessionId(sessionState([summary('saved')]))).toBeUndefined()
   })
 
   it('reclaims the saved blank before opening history, even when another blank is listed first', async () => {
@@ -1463,7 +1494,7 @@ describe('UiWorkspaceService', () => {
 
     b.uiWorkspace.openSession(address.childSessionId)
 
-    expect(JSON.parse(backing.get('dsh.sessions.current')!)).toEqual({
+    expect(JSON.parse(backing.get('artifork.sessions.current')!)).toEqual({
       sessionId: address.childSessionId,
       subagentAddress: address,
     })

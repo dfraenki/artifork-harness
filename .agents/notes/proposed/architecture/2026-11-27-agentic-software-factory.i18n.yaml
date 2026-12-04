@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-11-27-agentic-software-factory.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/proposed/architecture/2026-11-27-agentic-software-factory.md
+/agent-note-agentic-software-factory-self-replication-mutation-loop-and-plugin-synthesis:
+  en: 6a3cf776a1fe8061
+  zh: bf0c3c2915042fb6
+/agent-note-agentic-software-factory-self-replication-mutation-loop-and-plugin-synthesis/problem:
+  en: ec7d5c6c3755e26b
+  zh: df31d4fd8b70a795
+/agent-note-agentic-software-factory-self-replication-mutation-loop-and-plugin-synthesis/proposal:
+  en: 34a6f313ba23ce37
+  zh: ab7f54518b47b1c0
+/agent-note-agentic-software-factory-self-replication-mutation-loop-and-plugin-synthesis/alternatives-considered:
+  en: c11adcdb3df51cf4
+  zh: 273976925a59bf3d
+/agent-note-agentic-software-factory-self-replication-mutation-loop-and-plugin-synthesis/acceptance-criteria:
+  en: 582866eab842fced
+  zh: 6179cde8f4880430
+/agent-note-agentic-software-factory-self-replication-mutation-loop-and-plugin-synthesis/risks:
+  en: 56715bb2a756948f
+  zh: 607a2c86252b09ff

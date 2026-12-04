@@ -4,21 +4,21 @@
  * later wake after the active turn reaches quiescence. The suite
  * covers every landing window plus signal reset, `whenIdle()` quiescence, and
  * the cause each cancelled turn records.
- * @module dsh-agent-loop/tests/cancel
+ * @module artifork-agent-loop/tests/cancel
  */
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import { ToolCallId, createUserMessage, expandAssistantStream } from '@deepseek-ai/dsh-llm'
+import * as NativeToolExecutor from '@artifork/tool-executor-native'
+import { ToolCallId, createUserMessage, expandAssistantStream } from '@artifork/llm'
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import SessionStore, { Session, SessionId, SessionLogOffset, TurnEndReason } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import AgentRegistry, { type Agent, type AgentCancelCause } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { Context } from '@artifork/cordis'
+import LlmRuntime from '@artifork/llm'
+import SessionStore, { Session, SessionId, SessionLogOffset, TurnEndReason } from '@artifork/session'
+import SystemPrompt from '@artifork/system-prompt'
+import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@artifork/tools'
+import { defineContentToolFixture } from '@artifork/tool-testkit'
+import AgentRegistry, { type Agent, type AgentCancelCause } from '@artifork/agent'
+import AgentLoop from '@artifork/agent-loop'
+import SessionProjectionRegistry from '@artifork/session-projection'
 import { MockAdapter, textResponse, toolCallResponse } from './mock-adapter.ts'
 
 function driverDone(agent: Agent): Promise<void> {
@@ -698,7 +698,7 @@ describe('Agent.cancel()', () => {
     const ctx = await harness(adapter)
     const agent = await ctx.agentLoop.create(SessionId('recovery-cancel'), { provider: 'mock', model: 'mock' })
     // Cancellation lands while agent/request-error is in flight — the window
-    // dsh-llm-retry opens when its backoff waits after appending llm/retry.
+    // artifork-llm-retry opens when its backoff waits after appending llm/retry.
     ctx.on('agent/request-error', async ({ agent: subject }) => {
       if (subject === agent) subject.cancel({ kind: 'user' })
     })

@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/factory-cloudflare/README.md
+/:
+  en: 465997ecb4da1c8e
+  zh: fdffb3c862ee662b
+/artifork-experimental-factory-cloudflare:
+  en: b5f2751a48786e83
+  zh: b6568f193d918d2d
+/artifork-experimental-factory-cloudflare/summary:
+  en: 4ae553dff3baf172
+  zh: 9f6d1e4728770c8f
+/artifork-experimental-factory-cloudflare/table-of-contents:
+  en: fe1ecb09a73d1c7a
+  zh: 1f94b45c908c1a81
+/artifork-experimental-factory-cloudflare/use-this-package:
+  en: 2ddd9787354e9350
+  zh: 8a463835f9f861a2
+/artifork-experimental-factory-cloudflare/understand-the-implementation:
+  en: 2be9aefb836ad70e
+  zh: 5f066d29fb02bb15
+/artifork-experimental-factory-cloudflare/model-experience:
+  en: 7937148ca788e211
+  zh: 2b849d613d971d48
+/artifork-experimental-factory-cloudflare/known-limitations-and-deferred-work:
+  en: 008aad5efc3f6cf0
+  zh: 62a8c514c34b04e6

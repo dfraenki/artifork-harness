@@ -1,0 +1,59 @@
+{
+  "name": "@artifork/experimental-factory-bundle",
+  "description": "The Artifork software factory: isolated self-replicating clones with the autonomous mutation loop, coaching observers, live preview, and the catalog with publish decisions",
+  "version": "0.2.2-alpha.2",
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
+    "directory": "packages/experimental/factory-bundle"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@artifork/experimental-factory": "workspace:*",
+    "@artifork/experimental-factory-catalog": "workspace:*",
+    "@artifork/experimental-factory-cloudflare": "workspace:*",
+    "@artifork/experimental-factory-github": "workspace:*",
+    "@artifork/experimental-factory-link": "workspace:*",
+    "@artifork/experimental-factory-mcp": "workspace:*",
+    "@artifork/experimental-factory-metrics": "workspace:*",
+    "@artifork/experimental-factory-verify-live": "workspace:*",
+    "@artifork/experimental-factory-observers": "workspace:*",
+    "@artifork/experimental-factory-projects": "workspace:*",
+    "@artifork/experimental-factory-preview": "workspace:*"
+  },
+  "peerDependencies": {
+    "@artifork/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@artifork/cordis": "workspace:~"
+  },
+  "artifork": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
